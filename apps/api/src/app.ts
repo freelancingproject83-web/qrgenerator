@@ -40,6 +40,7 @@ import {
 } from './modules/tenants/repositories/tenant.repository.js';
 import { registerTenantRoutes } from './modules/tenants/routes/tenant.routes.js';
 import { TenantService } from './modules/tenants/services/tenant.service.js';
+import { openApiDocument, swaggerUiHtml } from './openapi.js';
 
 interface AppOverrides {
   codeRepository?: CodeRepository;
@@ -144,6 +145,11 @@ export async function buildApp(
   );
 
   app.get('/health', async () => healthResponseSchema.parse({ status: 'ok' }));
+
+  app.get('/openapi.json', async () => openApiDocument);
+  app.get('/docs', async (_request, reply) =>
+    reply.type('text/html; charset=utf-8').send(swaggerUiHtml),
+  );
 
   app.get('/ready', async (_request, reply) => {
     try {

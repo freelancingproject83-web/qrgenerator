@@ -175,3 +175,5 @@ The admin frontend implements account creation and login, refresh-cookie session
 Issued artwork is digitally decoded before it is persisted, but that is not physical print qualification. Validate the selected symbol, printer, substrate, ink, production process, and target scanning devices before using codes on saleable products. A registered identifier can be copied and does not by itself establish medicine authenticity or safety.
 
 The code API is documented in [`API.md`](./API.md). Its authenticated endpoints enforce ownership server-side; public lookup exposes only identifier status and intentionally does not publish medicine details.
+
+The interactive OpenAPI documentation is available at `/docs` on the API deployment, and the raw OpenAPI document is available at `/openapi.json`.
